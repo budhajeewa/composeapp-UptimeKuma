@@ -1,0 +1,13 @@
+services:
+  uptime:
+    image: louislam/uptime-kuma:1.23.16
+    # The entrypoint must start as root: it fixes ownership of /app/data,
+    # then drops privileges itself (PUID/PGID). Starting as a non-root user
+    # (via `user:` or a non-root user namespace) kills startup with
+    # "chown: ... Operation not permitted" in a restart loop.
+    user: "0:0"
+    ports:
+      - "${PORT_UI:-8084}:3001"
+    volumes:
+      - ./data:/app/data:z
+    restart: unless-stopped
