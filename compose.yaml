@@ -1,6 +1,6 @@
 services:
   uptime:
-    image: louislam/uptime-kuma:1.23.16
+    image: louislam/uptime-kuma:2.5.13
     # The entrypoint must start as root: it fixes ownership of /app/data,
     # then drops privileges itself (PUID/PGID). Starting as a non-root user
     # (via `user:` or a non-root user namespace) kills startup with
